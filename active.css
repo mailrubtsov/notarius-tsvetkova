@@ -1,0 +1,39 @@
+/* Enhancements for the active edition. The former pages keep their own stylesheets. */
+.list li a[href="#contacts"]{color:var(--muted);text-decoration-style:dotted}
+.list li a[href="#contacts"]::after{content:"Уточнить";display:inline-block;margin-left:.75em;color:#855e30;text-decoration:none;font-size:12px;letter-spacing:.02em;font-weight:650}
+.list li a[href="#contacts"]:hover{color:var(--bronze)}
+body:has(#service-inquiry[open]){overflow:hidden}
+#service-inquiry{
+  width:min(600px,93vw);max-width:93vw;max-height:90dvh;margin:auto;
+  padding:clamp(23px,4vw,48px);background:var(--paper);color:var(--ink);
+  overflow-wrap:anywhere;border:0;border-radius:var(--round);box-shadow:0 40px 90px #04171755
+}
+#service-inquiry::backdrop{background:rgb(8 35 36 / .73);backdrop-filter:blur(4px)}
+#service-inquiry .eyebrow{margin-right:38px;letter-spacing:.1em}
+#service-inquiry .dismiss{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:25px;line-height:1;color:var(--teal);background:var(--ivory)}
+#service-inquiry .dismiss:hover{background:var(--deep);color:var(--paper)}
+#service-inquiry h2{margin:26px 0 15px;font-size:clamp(29px,3.2vw,40px);line-height:1.04;letter-spacing:-.03em}
+#service-inquiry p{color:var(--muted);font-size:clamp(14px,1.3vw,16px);line-height:1.6}
+.inquiry-details{display:grid;gap:8px;margin:22px 0 14px;padding-top:20px;border-top:1px solid var(--line);font-size:clamp(14px,1.3vw,17px)}
+.inquiry-details a{width:fit-content;max-width:100%;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cdbb9e}
+.inquiry-details .phone{display:flex;align-items:center;gap:10px;font-size:clamp(19px,2.2vw,26px);font-weight:750;text-decoration:none}
+.inquiry-details .phone svg{width:22px;color:var(--bronze)}
+.inquiry-details a:hover{color:var(--bronze)}
+@media(prefers-reduced-motion:no-preference){
+  #service-inquiry[open]{animation:show-inquiry .28s var(--ease)}
+  @keyframes show-inquiry{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+.inner .topics:first-of-type{padding-top:var(--gap);padding-bottom:0}
+.inner .reading+.topics{padding:0 0 var(--gap)}
+.topics .subtopics a:hover{color:var(--bronze)}
+.topics .subtopics svg{flex-shrink:0;transition:transform .24s var(--ease)}
+.topics .subtopics a:hover svg{transform:translate(2px,-2px)}
+.prose .law{margin-top:2em;border-top:1px solid var(--line)}
+.law summary{font-size:1em}
+.law ul{margin:0 0 1.4em;font-size:.85em}
+.prose .revision,.prose .edition{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-block:1.15em}
+.prose .visit-guide{background:var(--ivory);border-radius:var(--round);padding:clamp(20px,3vw,34px);margin-top:2em;font-size:.92em}
+.visit-guide h3{margin-top:0}
+.visit-guide p{margin-bottom:1em}
+
+.toc li a::before{flex:none;white-space:nowrap;overflow-wrap:normal}
