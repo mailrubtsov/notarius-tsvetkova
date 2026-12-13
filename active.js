@@ -1,34 +1,30 @@
-// Service names in the old menu without a current page open contact options.
+// The reading experience and lists work without clipboard access or JavaScript.
 (() => {
-  const panel = document.getElementById('service-inquiry')
-  if (!panel?.showModal) return
-  const heading = panel.querySelector('#inquiry-topic')
-  const close = panel.querySelector('button')
-  let opener
-  document.querySelectorAll('.head-option[href="#contacts"],.list li a[href="#contacts"]').forEach(link => {
-    link.title = 'Уточнить возможность приёма'
-    link.setAttribute('aria-haspopup', 'dialog')
-    link.setAttribute('aria-controls', panel.id)
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      opener = link
-      heading.textContent = link.textContent.trim()
-      panel.showModal()
-      panel.scrollTop = 0
+  if (!navigator.clipboard?.writeText) return
+  for (const list of document.querySelectorAll('.prose:has(.law) > ul')) {
+    const title = list.closest('main').querySelector('h1').textContent.trim()
+    let heading = list.previousElementSibling
+    while (heading && heading.tagName !== 'H2') heading = heading.previousElementSibling
+    if (!heading) continue
+    const copy = document.createElement('button')
+    copy.type = 'button'
+    copy.className = 'copy-list'
+    copy.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg>Скопировать список'
+    copy.setAttribute('aria-label', 'Скопировать список. ' + heading.textContent)
+    const result = document.createElement('span')
+    result.setAttribute('role','status')
+    let timer
+    copy.addEventListener('click', async () => {
+      clearTimeout(timer)
+      const lines = [...list.children].map(item => '• ' + item.textContent.trim())
+      try {
+        await navigator.clipboard.writeText([title, heading.textContent.trim(), ...lines].join('\n'))
+        result.textContent = 'Список скопирован'
+      } catch {
+        result.textContent = 'Браузер ограничил копирование. Выделите текст списка и скопируйте вручную.'
+      }
+      timer = setTimeout(() => { result.textContent = '' }, 4500)
     })
-  })
-  close.addEventListener('click', () => panel.close())
-  panel.addEventListener('click', event => {
-    if (event.target !== panel) return
-    const box = panel.getBoundingClientRect()
-    if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) panel.close()
-  })
-  panel.addEventListener('close', () => {
-    if (!opener || opener.getClientRects().length) return
-    const menuButton = document.querySelector('.head-burger')
-    const visibleLink = menuButton.getClientRects().length ? menuButton : document.querySelector('.head-link')
-    visibleLink.focus({preventScroll:true})
-  })
+    list.after(copy, result)
+  }
 })()
