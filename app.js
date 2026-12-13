@@ -93,7 +93,7 @@ function filterServices() {
     element.hidden = !match
     if (active) element.open = match
     else if (searching) element.open = element.dataset.wasOpen === 'true'
-    if (match && !element.parentElement.hidden) count++
+    if (match && !element.closest('.list').hidden) count++
   }
   searching = active
   results.textContent = !active ? '' : count ? 'Найдено разделов — ' + count :

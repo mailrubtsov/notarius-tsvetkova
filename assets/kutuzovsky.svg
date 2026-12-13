@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 230" width="1440" height="230" fill="none" stroke="#95682e" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="window" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M2 5V1h2.5v4H2m.9 0V1" stroke-width=".45"/></pattern>
+ <pattern id="tall" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M1 5V1h2v4M0 0v6" stroke-width=".52"/></pattern>
+ <pattern id="shadow" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0M-2 2 2-2M2 6 6 2" stroke-width=".46"/></pattern>
+ <g id="pillars">
+  <path d="M0 0h8M1 1h6M2 2 1.5 15h5L6 2zM1 16h6M0 17h8m-5-3V3" stroke-width=".7"/>
+ </g>
+ <g id="portico">
+  <use xlink:href="#pillars"/><use xlink:href="#pillars" x="9"/><use xlink:href="#pillars" x="18"/><use xlink:href="#pillars" x="27"/><use xlink:href="#pillars" x="36"/>
+  <path d="M-1 18h46M-3 20h50M-1-2h46M-3-4h50"/>
+ </g>
+ <g id="pinnacle">
+  <path d="M-4 0v-5l-1-1h2v-3h1l2-9 2 9h1v3h2l-1 1v5M0-17v-4M-2-1v-3h4v3M0-9v3"/>
+ </g>
+ <g id="wing">
+  <path d="M1-1h19v-8h8v-6h10v-8h65v-4h7v4h12v7h6v5h16v6h16" transform="translate(0 157)"/>
+  <use xlink:href="#pinnacle" x="40" y="134"/><use xlink:href="#pinnacle" x="99" y="134"/>
+  <path d="M38 137h84m-87 2h89m-81 2v38m-3 0v-38m73 0v38m3 0v-38M50 140v38m4-38v38m46-38v38m4-38v38M34 180h125m-128 3h132M51 186h58M54 188h52M53 184v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9"/>
+  <path d="M55 142h44v36H55zM116 143h6v35h-6zM42 142h7v36h-7zM104 142h8v36h-8zM124 149h18v29h-18zM144 156h16v22h-16z" fill="url(#window)" stroke="none"/>
+  <path d="M34 144h5v35h-5zM100 142h4v36h-4zM121 141h3v38h-3zM106 184h53v9h-53z" fill="url(#shadow)" stroke-width=".4"/>
+  <path d="M14 152h13v-9h6v35H23v-9h-9M144 155h16m-36-5h19M37 185v8m5-8v8m5-8v8"/>
+ </g>
+ <g id="tower">
+  <path d="M0 8 2 36h2l-1 2v7h3v4h2v7h3v3h-1v12h4v5h4v4h-1v13h5v7h4v3h-1v20h4v8h5v28h5v13h-6v22"/>
+  <path d="M0 36h2M0 41h3M0 45h4M0 49h6M0 56h9M0 59h10M0 69h10M0 72h13M0 76h16M0 80h17M0 91h17M0 94h21M0 100h26M0 103h25M0 121h24M0 125h29M0 130h30M0 150h34M0 153h35M0 161h38M0 165h38M0 169h38"/>
+  <path d="M1 60h8v9H1zM1 80h15v11H1zM1 105h22v15H1zM0 132h30v17H0zM1 154h30v6H1z" fill="url(#tall)" stroke="none"/>
+  <path d="M2 39v5M2 51v4M5 51v4M4 61v7M8 61v7M11 81v9M14 81v9M11 104v16m3-16v16m7-16v16M11 131v18m3-18v18m8-18v18m3-18v18M30 133v16m2-16v16M26 170v23m3-21v21"/>
+  <path d="M14 76v-9m-2 8v-4m9 22v-8m-2 7v-4m10 36v-14m-2 14v-9m5 14v-8m-8 39v-6M5 36h-1"/>
+  <path d="M0 72h14v4H0M0 95h21v4H0M0 126h29v4H0M0 162h37v3H0" fill="url(#shadow)" stroke="none"/>
+ </g>
+ <g id="block">
+  <path d="M0 194v-41h5v-4h17v-6h7v6h46v-6h5v6h17v5h6v40M-2 155h107M0 158h103M0 182h103M0 185h103M8 149v4m85-4v4M7 159v21m3 0v-21m79 0v21m3 0v-21M41 159v21m22 0v-21"/>
+  <path d="M1 159h101v21H1zM1 187h101v6H1z" fill="url(#window)" stroke="none"/>
+  <path d="M43 159h18v21H43zM93 159h10v21H93zM0 155h103v3H0z" fill="url(#shadow)" stroke="none"/>
+ </g>
+ <g id="tree" stroke-width=".56">
+  <path d="M0 0v-18M0-7l-6-6m6 3 5-6M-1-5q-5 1-5-3-6-1-3-7-2-5 2-6 0-5 4-5 3-6 7 0 6 1 4 6 4 4 1 7 2 6-4 6-1 3-5 2M-8-15l4-4m-3 7 5-5m5 7 4-4m-9-6 5-5m-8 3 3-3"/>
+ </g>
+ <g id="grove"><use xlink:href="#tree"/><use xlink:href="#tree" transform="translate(16) scale(.8)"/><use xlink:href="#tree" transform="translate(30) scale(1.13)"/></g>
+ <g id="lamp"><path d="M0 0v-26q0-5-6-5m6 5q0-5 6-5M-8-31h4l-2 2zM4-31h4l-2 2zM-1 0v-4h2v4"/></g>
+ <clipPath id="bank"><path d="M0 0H1440V180Q1110 165 918 191L910 194H0Z"/></clipPath>
+</defs>
+<g opacity=".78" clip-path="url(#bank)">
+ <path d="M0 169h65v-8h22v32m106-1v-26h33v-6h42v32m85-27h37v-5h29v8h16m313-4h53v-5h66v7h44v25m109-4v-23h30v-7h36v-7h15v10h63v21m-3-19h42v-11h13v6h21v23m82-7h57v-6h44"/>
+ <use xlink:href="#block" transform="translate(-10 30) scale(.84)"/><use xlink:href="#block" x="84"/><use xlink:href="#block" transform="translate(190 22) scale(.89)"/><use xlink:href="#block" x="286"/>
+ <use xlink:href="#block" transform="translate(793 25) scale(.87)"/><use xlink:href="#block" x="902"/><use xlink:href="#block" transform="translate(1020 21) scale(.86)"/><use xlink:href="#block" transform="translate(1240 13) scale(.9)"/><use xlink:href="#block" x="1342"/>
+</g>
+<g transform="translate(594)">
+ <use xlink:href="#wing"/><use xlink:href="#wing" transform="scale(-1 1)"/>
+ <use xlink:href="#tower"/><use xlink:href="#tower" transform="scale(-1 1)"/>
+ <path d="m0 1 1.1 3 3.2.1-2.5 2 1 3L0 7.3l-2.8 1.8 1-3-2.5-2L-1 4Z" stroke-width=".6"/>
+ <use xlink:href="#portico" x="-22" y="173"/>
+</g>
+<g opacity=".9">
+ <use xlink:href="#grove" x="21" y="195"/><use xlink:href="#grove" x="185" y="195"/><use xlink:href="#grove" x="395" y="195"/><use xlink:href="#grove" x="752" y="195"/><use xlink:href="#grove" x="877" y="195"/>
+ <use xlink:href="#lamp" x="111" y="194"/><use xlink:href="#lamp" x="272" y="194"/><use xlink:href="#lamp" x="475" y="194"/><use xlink:href="#lamp" x="709" y="194"/><use xlink:href="#lamp" x="845" y="194"/>
+</g>
+<path d="M0 194h930M0 197h939M28 199h288m31 0h315m12 0h288"/>
+<path d="M910 194q192-26 530-11m-529 14q190-26 529-11m-476 5q31 0 44 14h12q29-21 100-21 83-1 118 21h15q23-19 109-19 51 0 78 8m-428 11q29-24 109-23 89 0 123 23 25-21 119-21M918 192q192-26 522-11"/>
+<path d="M1002 205h22m207 0h29m-249-14v11m233-20v20m4-20v17M944 189v5m21-7v4m22-7v5m30-8v5m40-9v7m31-9v7m50-9v7m58-8v8m45-8v8m55-7v8m47-7v9m52-7v8" stroke-width=".6"/>
+<use xlink:href="#lamp" x="1015" y="182"/><use xlink:href="#lamp" x="1245" y="173"/><use xlink:href="#lamp" x="1393" y="177"/>
+<g stroke-width=".56" opacity=".8">
+ <path d="M0 204h88m13 0h253m22 0h104m14 0h79m17 0h280m24 0h86m71 0h164m63 0h162M58 208h121m73 0h33m145 0h91m13 0h103m29 0h154m130 0h98m55 0h44m51 0h150M12 214h236m66 0h138m101 0h62m119 0h163m75 0h234m8 0h70m19 0h137M143 219h45m118 0h65m160 0h131m163 0h127m282 0h41m50 0h88M458 224h103m16 0h34m258 0h35m118 0h90"/>
+ <path d="M498 201h176m-115 5h61m-47 5h43m-56 5h18m12 0h11m-18 6h22m-19 6h15m389-17h39m171 0h86m-61 6h39m-20 6h10"/>
+</g>
+</svg>
