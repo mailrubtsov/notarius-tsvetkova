@@ -21,6 +21,8 @@
 .visit-guide h3{margin-top:0}
 .visit-guide p{margin-bottom:1em}
 
+.inner{--bronze:#805525}
+.inner .digest small span{opacity:1}
 .toc li a::before{flex:none;white-space:nowrap;overflow-wrap:normal}
 
 .prose .copy-list{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #cdbb9e;padding:9px 18px;font:650 14px Manrope,sans-serif;line-height:1.45;border-radius:26px;color:var(--teal);background:var(--ivory);margin-bottom:1em}
