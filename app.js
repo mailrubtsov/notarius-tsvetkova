@@ -69,76 +69,81 @@ head.addEventListener('focusout', event => {
 })
 mobile.addEventListener('change', () => collapse())
 
-const tabs = [...document.querySelectorAll('.tabs a')]
-const search = document.querySelector('input[type=search]')
-const results = document.querySelector('.results')
-const normalize = text => text.trim().toLowerCase().replaceAll('ё', 'е')
-const groups = [...document.querySelectorAll('.list details')].map(element => ({
-  element,
-  heading: normalize(element.querySelector('summary').textContent),
-  items: [...element.querySelectorAll('li')].map(li => [li, normalize(li.textContent)])
-}))
-let searching = false
-function filterServices() {
-  const terms = normalize(search.value).split(/\s+/).filter(Boolean)
-  const active = terms.length > 0
-  let count = 0
-  for (const {element, heading, items} of groups) {
-    if (active && !searching) element.dataset.wasOpen = String(element.open)
-    let match = terms.every(term => heading.includes(term))
-    for (const [li, title] of items) {
-      li.hidden = !terms.every(term => (heading + ' ' + title).includes(term))
-      if (!li.hidden) match = true
+if (document.querySelector('.tabs')) {
+  const tabs = [...document.querySelectorAll('.tabs a[href^="#body"]')]
+  const search = document.querySelector('input[type=search]')
+  const results = document.querySelector('.results')
+  const normalize = text => text.trim().toLowerCase().replaceAll('ё', 'е')
+  const groups = [...document.querySelectorAll('.list details')].map(element => ({
+    element,
+    heading: normalize(element.querySelector('summary').textContent),
+    items: [...element.querySelectorAll('li')].map(li => [li, normalize(li.textContent)])
+  }))
+  let searching = false
+  function filterServices() {
+    const terms = normalize(search.value).split(/\s+/).filter(Boolean)
+    const active = terms.length > 0
+    let count = 0
+    for (const {element, heading, items} of groups) {
+      if (active && !searching) element.dataset.wasOpen = String(element.open)
+      let match = terms.every(term => heading.includes(term))
+      for (const [li, title] of items) {
+        li.hidden = !terms.every(term => (heading + ' ' + title).includes(term))
+        if (!li.hidden) match = true
+      }
+      element.hidden = !match
+      if (active) element.open = match
+      else if (searching) element.open = element.dataset.wasOpen === 'true'
+      if (match && !element.closest('.list').hidden) count++
     }
-    element.hidden = !match
-    if (active) element.open = match
-    else if (searching) element.open = element.dataset.wasOpen === 'true'
-    if (match && !element.closest('.list').hidden) count++
+    searching = active
+    results.textContent = !active ? '' : count ? 'Найдено разделов — ' + count :
+      'В этой категории совпадений нет. Измените запрос или выберите другую категорию.'
   }
-  searching = active
-  results.textContent = !active ? '' : count ? 'Найдено разделов — ' + count :
-    'В этой категории совпадений нет. Измените запрос или выберите другую категорию.'
-}
-function show(id) {
-  for (const tab of tabs) {
-    const active = tab.hash === id
-    tab.setAttribute('aria-current', String(active))
-    document.querySelector(tab.hash).hidden = !active
+  function show(id) {
+    for (const tab of tabs) {
+      const active = tab.hash === id
+      tab.setAttribute('aria-current', String(active))
+      document.querySelector(tab.hash).hidden = !active
+    }
+    filterServices()
   }
-  filterServices()
+  function route() {
+    const target = document.getElementById(location.hash.slice(1))
+    const panel = target?.closest('.list')
+    if (!panel) return
+    search.value = ''
+    show('#' + panel.id)
+    if (target.matches('details')) target.open = true
+    target.scrollIntoView({block:'start'})
+  }
+  search.addEventListener('input', filterServices)
+  tabs.forEach(tab => tab.addEventListener('click', event => {
+    event.preventDefault()
+    history.replaceState(null, '', tab.hash)
+    show(tab.hash)
+  }))
+  show('#' + (document.querySelector('.tabs').dataset.start || 'body1'))
+  route()
+  window.addEventListener('hashchange', route)
+  document.querySelectorAll('a[href^="#group"]').forEach(link => link.addEventListener('click', () => {
+    if (location.hash === link.hash) requestAnimationFrame(route)
+  }))
 }
-function route() {
-  const target = document.getElementById(location.hash.slice(1))
-  const panel = target?.closest('.list')
-  if (!panel) return
-  search.value = ''
-  show('#' + panel.id)
-  if (target.matches('details')) target.open = true
-  target.scrollIntoView({block:'start'})
-}
-search.addEventListener('input', filterServices)
-tabs.forEach(tab => tab.addEventListener('click', event => {
-  event.preventDefault()
-  history.replaceState(null, '', tab.hash)
-  show(tab.hash)
-}))
-show('#body1')
-route()
-window.addEventListener('hashchange', route)
-document.querySelectorAll('a[href^="#group"]').forEach(link => link.addEventListener('click', () => {
-  if (location.hash === link.hash) requestAnimationFrame(route)
-}))
-const form = document.querySelector('form')
-const field = form.querySelector('input[type=tel]')
-const message = form.querySelector('output')
-form.onsubmit = event => {
-  event.preventDefault()
-  message.textContent = /^(7|8)?[0-9]{10}$/.test(field.value.replace(/\D/g,'')) ?
-    'Номер проверен. Заявка не отправлена. Для записи позвоните или выберите время в YCLIENTS.' :
-    'Проверьте количество цифр в номере.'
-  message.classList.add('checked')
-}
-form.oninput = () => {
-  message.classList.remove('checked')
-  message.textContent = 'Макет формы. Данные не отправляются.'
+
+const form = document.querySelector('.banner form')
+if (form) {
+  const field = form.querySelector('input[type=tel]')
+  const message = form.querySelector('output')
+  form.onsubmit = event => {
+    event.preventDefault()
+    message.textContent = /^(7|8)?[0-9]{10}$/.test(field.value.replace(/\D/g,'')) ?
+      'Номер проверен. Заявка не отправлена. Для записи позвоните или выберите время в YCLIENTS.' :
+      'Проверьте количество цифр в номере.'
+    message.classList.add('checked')
+  }
+  form.oninput = () => {
+    message.classList.remove('checked')
+    message.textContent = 'Макет формы. Данные не отправляются.'
+  }
 }
