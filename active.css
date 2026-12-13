@@ -1,3 +1,13 @@
+/* Keep the eyes (61% across the photo) on the mobile centreline.
+   Crop the camera as a unit so the window and its reflections stay aligned. */
+@media (max-width:759px){
+ .hero .camera{position:absolute;inset:0 auto auto -31%;width:133%;height:auto;aspect-ratio:3/2;translate:none;transform-origin:61% 15%}
+}
+/* On wider, short screens the lower fade should begin below the face. */
+@media (min-width:390px) and (max-width:759px) and (max-height:700px){
+ .hero{--frame:max(205px,34svh,52vw)}
+}
+
 .inner .topics:first-of-type{padding-top:var(--gap);padding-bottom:0}
 .inner .reading+.topics{padding:0 0 var(--gap)}
 .topics .subtopics a:hover{color:var(--bronze)}
