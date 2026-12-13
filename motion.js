@@ -1,6 +1,8 @@
 // The default HTML is the static, readable final frame of every scene.
 (() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  const hero = document.querySelector('.hero')
+  const cameraToggle = hero.querySelector('.camera-toggle')
   const button = document.querySelector('.replay')
   const stampStage = document.querySelector('.impression')
   const pen = document.querySelector('.pen-track')
@@ -10,6 +12,32 @@
   const visible = new Set()
   const played = new WeakSet()
   let observer, penFrame, scrollFrame
+
+  function setCameraLabel() {
+    const verb = hero.classList.contains('paused') ? 'Возобновить' : 'Приостановить'
+    cameraToggle.title = verb + ' движение фотографии'
+    cameraToggle.setAttribute('aria-label', cameraToggle.title)
+  }
+  function toggleCamera() {
+    const paused = hero.classList.toggle('paused')
+    // Freeze even the easing of a pointer gesture still in progress.
+    for (const effect of hero.getAnimations({subtree:true})) {
+      if (effect.transitionProperty === 'translate') paused ? effect.pause() : effect.play()
+    }
+    setCameraLabel()
+    onScroll()
+  }
+  function followLight(event) {
+    if (event.pointerType !== 'mouse' || hero.classList.contains('paused')) return
+    const rect = hero.getBoundingClientRect()
+    hero.style.setProperty('--pan', (event.clientX - rect.left) / rect.width * 2 - 1)
+    hero.style.setProperty('--tilt', (event.clientY - rect.top) / rect.height * 2 - 1)
+  }
+  function centerLight() {
+    if (hero.classList.contains('paused')) return
+    hero.style.removeProperty('--pan')
+    hero.style.removeProperty('--tilt')
+  }
 
   function animate(element, frames, duration, delay = 0, easing = ease) {
     const animation = element.animate(frames, {duration, delay, easing, fill:'backwards'})
@@ -65,7 +93,13 @@
     played.add(element)
     if (element === stampStage) seal()
     else if (element.dataset.scene === 'pen') drawLine()
-    else if (element.matches('.benefits,.cards,.refs,.tabs')) {
+    else if (element.dataset.scene === 'press') {
+      element.querySelectorAll('.typescript path').forEach((line,i) => {
+        animate(line,[{clipPath:'inset(0 100% 0 0) view-box'},{clipPath:'inset(0) view-box'}],310,i*320,'steps(14)')
+      })
+    } else if (element.dataset.scene === 'atlas') {
+      animate(element.querySelector('.compass'),[{rotate:'-55deg'},{rotate:'7deg',offset:.72},{rotate:'0deg'}],1350,0,'ease-in-out')
+    } else if (element.matches('.benefits,.cards,.refs,.tabs')) {
       Array.from(element.children).forEach((item,index) => {
         animate(item, [{opacity:.4,translate:'0 22px'},{opacity:1,translate:'0 0'}],650,index * 72)
       })
@@ -86,7 +120,13 @@
       const set = (key, value) => el.style.setProperty('--' + key, value)
       switch (el.dataset.scene) {
         case 'hero':
-          set('photo-zoom', 1 + .048 * Math.max(0, fraction))
+          if (!hero.classList.contains('paused')) set('photo-zoom', 1 + .038 * Math.max(0, fraction))
+          break
+        case 'press':
+          set('shift', fraction * -14 + 'px')
+          break
+        case 'atlas':
+          set('turn', fraction * -35 + 'deg')
           break
         case 'impression':
           set('turn', fraction * 38 + 'deg')
@@ -120,15 +160,22 @@
     stampStage.style.removeProperty('--dy')
   }
   function enable() {
+    hero.classList.add('is-live')
+    setCameraLabel()
+    cameraToggle.hidden = false
+    cameraToggle.addEventListener('click',toggleCamera)
+    hero.addEventListener('pointermove',followLight)
+    hero.addEventListener('pointerleave',centerLight)
     button.hidden = false
     button.addEventListener('click', seal)
     stampStage.addEventListener('pointermove', drift)
     stampStage.addEventListener('pointerleave', resetPointer)
     observer = new IntersectionObserver(entries => {
       for (const {target, isIntersecting, intersectionRatio} of entries) {
+        if (target === hero) hero.classList.toggle('in-frame',isIntersecting)
         if (isIntersecting) {
           if (target.dataset.scene) visible.add(target)
-          const threshold = target.matches('.impression,.flourish') ? .6 : .12
+          const threshold = target.matches('.impression,.flourish,.still') ? .6 : .12
           if (intersectionRatio >= threshold) enter(target)
         } else {
           visible.delete(target)
@@ -144,6 +191,11 @@
   function disable() {
     observer?.disconnect()
     visible.clear()
+    hero.classList.remove('in-frame','is-live')
+    cameraToggle.hidden = true
+    cameraToggle.removeEventListener('click',toggleCamera)
+    hero.removeEventListener('pointermove',followLight)
+    hero.removeEventListener('pointerleave',centerLight)
     button.hidden = true
     button.removeEventListener('click',seal)
     stampStage.removeEventListener('pointermove',drift)
